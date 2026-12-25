@@ -711,7 +711,7 @@ html:not(.w930):not(.h460):not(.port){:is(#top,.l-top) .chip,.l-top .chip,:is(#c
 .mch.crw,.mch.you{width:38px;height:38px;box-shadow:0 0 0 3px #ff8a3c,0 4px 9px rgba(20,24,70,.45);z-index:5}.mch.you{box-shadow:0 0 0 3px #ffb422,0 4px 9px rgba(20,24,70,.45);z-index:6}.mch.crw:after,.mch.you:after{content:'';position:absolute;left:50%;bottom:-12px;margin-left:-6px;border:6px solid transparent;border-top:8px solid #ff8a3c;border-bottom:0}.mch.you:after{border-top-color:#ffb422}
 .mch em{position:absolute;right:-11px;top:-8px;min-width:20px;height:20px;padding:0 3px;border-radius:10px;background:#fff;color:#28304f;font:700 13px/20px var(--disp);text-align:center;box-shadow:0 1px 4px rgba(20,24,70,.4);box-sizing:border-box}.mch em img{width:16px!important;height:16px!important;margin:1px 0 0!important;display:block}.mch.you em{background:#ffb422;color:#3a2600}.mch.go em{background:#ff8a3c;color:#fff}.mch.idl{animation:bnudge2 1.5s ease-in-out infinite}@keyframes bnudge2{50%{transform:translate(-50%,-64%)}}
 .card.reg.dyes{display:block;outline:3px solid #35c777;outline-offset:1px;background:#fff;color:var(--ink);border-color:transparent}.card.reg.dyes b{color:var(--ink)}.card.reg.dno{display:block}.card.reg.dno{opacity:.6}.card.reg.target{outline:4px solid #ffb422;transform:translate(-50%,0) scale(1.08);z-index:9}.card.reg .dvt{display:block;font:600 12px/1.2 var(--disp);color:#17814a;white-space:normal;max-width:130px}.card.reg.dno .dvt{color:#7d86ab}
-.pb.gr i{background:#ff8a3c!important}.sendl{max-height:300px;overflow:auto}
+.pb.grd i{background:#ff8a3c!important}.sendl{max-height:300px;overflow:auto}
 .h460,.w640{.mch.crw,.mch.you{width:29px;height:29px}.mch.mgr{width:22px;height:22px}.mch.dep{width:17px;height:17px}.mch em{height:16px;min-width:16px;font-size:11px;line-height:16px;right:-9px;top:-7px}.mch em img{width:13px!important;height:13px!important}.card.reg .dvt{font-size:11px}}
 #pkw{position:fixed;inset:0;z-index:75;display:grid;place-items:center;background:rgba(34,38,77,.86);color:#fff;font:700 22px/1.2 var(--disp)}#pkw div{display:flex;align-items:center;gap:12px}#pkw i{width:26px;height:26px;border-radius:50%;border:4px solid rgba(255,255,255,.3);border-top-color:#ffb422;animation:pkr .8s linear infinite}@keyframes pkr{to{transform:rotate(360deg)}}#ltip button{font:inherit;color:#3a2600;background:#ffb422;border:0;border-radius:10px;padding:6px 14px;margin-left:6px}
 /* phase 4 by hand: quays, orders, boats */
@@ -1020,6 +1020,14 @@ button.msw{flex:none;width:52px;height:30px;min-height:0;padding:0;margin:0;bord
 .gl .ch{vertical-align:middle;margin:0 0 0 4px}
 .paim .pick b{display:flex;align-items:center;gap:7px}.paim .pick small{display:block;margin-top:4px;line-height:1.3}.ptm{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ptm>button{margin:0}.pshl{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.pshl>div{background:#f1f4ff;border-radius:13px;padding:8px;text-align:center}.pshl .gpic{width:58px;height:58px;object-fit:contain}.pshl b{display:block;font:700 14.500px/1.15 var(--disp)}.pshl .pb{margin:5px 0 3px}.pshl small{font-size:13px;color:var(--dim)}.gest .pb{flex:1;min-width:60px}.gest .gpic.sm{width:34px;height:34px;object-fit:contain}
 .pfx span{background:#e6eaf8;color:var(--ink)}.pfx .pxa{background:#fff0c9;color:#7a4b00}#sheet .treebar p{margin:2px 0 0;font-size:14px;line-height:1.3;color:#d9def8!important}.treebar .g>b{font:700 17px/1.1 var(--disp)}.treebar .pfx{margin-top:6px}.treebar .pfx span:not([class^=px]){background:#3d4482;color:#fff}.h460{#sheet .treebar p{font-size:13px}.treebar .pfx{margin-top:4px;gap:5px}.pfx span{font-size:12.500px;padding:2px 7px 2px 4px}}
+.mch.hov{box-shadow:0 0 0 3px #ffb422,0 2px 6px rgba(20,24,70,.45)}.pop.hov{outline:3px solid #ffb422;outline-offset:2px;border-radius:50%}.opt.hov{outline:3px solid #ffb422}
+/* v0.58.4: everything you press is big enough for a thumb. The pressable part may reach past the drawn edge */
+:is(#speed,.l-speed) button,:is(#top,.l-top)>button,.xb,:is(#tfold,.l-tfold),#news>*,:is(#zoom,.l-zoom) button,:is(#trayScroll,.l-scroll) .x,button.msw{position:relative}:is(#tfold,.l-tfold){position:absolute}
+:is(#speed,.l-speed) button::after,:is(#top,.l-top)>button::after{content:"";position:absolute;inset:-7px 0}.xb::after{content:"";position:absolute;inset:-9px}:is(#top,.l-top)>button::after{inset:-7px -5px}
+.h460 :is(#tfold,.l-tfold)::after{content:"";position:absolute;inset:-10px 0 -10px -16px}#news{position:absolute}#news::after{content:"";position:absolute;inset:-7px}
+#sheet .seg button{min-height:33px}#sheet button.ordl{padding:9px 0;margin:-6px 0}
+.h460,.port{#sheet .seg button{min-height:37px;min-width:42px}#sheet .trf button,#sheet .crewf button{min-height:37px}}
+.h460:not(.w640) :is(#speed,.l-speed) button{min-width:33px}.h460 :is(#top,.l-top)>button[data-do=menu]{min-width:42px}
 
 </style>
 </head>
@@ -7355,17 +7363,17 @@ var full = !P.aim && HC.gShort(S);
     });
     var tgt = ui.drag && ui.drag.target; if (HC.fitui) html += HC.fitui.render(S, sx, sy, tgt); if (HC.doorui) html += HC.doorui.render(S, sx, sy, tgt); if (HC.miniui) html += HC.miniui.render(S, sx, sy, A);
     function isT(type, id) { return tgt && tgt.type === type && tgt.id === id ? ' target' : ''; }
-    function newSign() { if (!HC.panels.canNew(S) || !(HC.goods(S).lines.length || S.week > 2) || !A['bay8.top']) return; var n8 = A['bay8.top'], n9 = A['bay9.top']; html += '<div class="card buy nwp" data-do="gnew" style="left:' + sx(n8[0] - (n9[0] - n8[0]) * 0.62) + 'px;top:' + sy(n8[1] - (n9[1] - n8[1]) * 0.62 - 6) + 'px"><b>+ New product</b>' + (matchMedia('(hover:hover)').matches ? 'Press P' : 'For your shop') + '</div>'; }
+    function newSign() { if (!HC.panels.canNew(S) || !(HC.goods(S).lines.length || S.week > 2) || !A['bay8.top']) return; var n8 = A['bay8.top'], n9 = A['bay9.top']; html += '<div data-t="gnew|0" class="card buy nwp" data-do="gnew" style="left:' + sx(n8[0] - (n9[0] - n8[0]) * 0.62) + 'px;top:' + sy(n8[1] - (n9[1] - n8[1]) * 0.62 - 6) + 'px"><b>+ New product</b>' + (matchMedia('(hover:hover)').matches ? 'Press P' : 'For your shop') + '</div>'; }
     function drop(map, key) { if (map[key]) { map[key].remove(); delete map[key]; } }
     if (S.phase === 1 || S.phase === 2 && !ui.floor) {
       var byBay = {}; S.jobs.forEach(function (j) { if (j.bay >= 0) byBay[j.bay] = j; });
       (S.phase === 1 ? bayList(S) : HC.prodBays(S)).forEach(function (b) {
         var own = b < 2 || b > 3 || S.co.up['bay' + b], j = own ? byBay[b] : null, la = A['bay' + b + '.label'], ta = A['bay' + b + '.top'], x = sx(la[0]), y = sy(la[1]) + 2;
         if (!j || j.state === 'waitmat' || ui.matHold[b] > now) drop(pcEls, b);
-        if (!own) { drop(spEls, b); if ((b === 2 || S.co.up.bay2) && !HC.fitOf(S, 'bay' + b)) html += '<div class="card buy' + isT('buy', 'bay' + b) + '" style="left:' + x + 'px;top:' + (y - 30) + 'px"><b>+ ' + HC.UPGRADES['bay' + b].name + '</b>' + money(HC.upCost(S, 'bay' + b)) + '</div>'; return; }
+        if (!own) { drop(spEls, b); if ((b === 2 || S.co.up.bay2) && !HC.fitOf(S, 'bay' + b)) html += '<div data-t="buy|bay' + b + '" class="card buy' + isT('buy', 'bay' + b) + '" style="left:' + x + 'px;top:' + (y - 30) + 'px"><b>+ ' + HC.UPGRADES['bay' + b].name + '</b>' + money(HC.upCost(S, 'bay' + b)) + '</div>'; return; }
         if (!j && b >= HC.PROD) {
           drop(spEls, b); var G = S.pr || { lines: [] }, mv = ui.drag && ui.drag.moved && !(u.person(S, +ui.drag.id) || {}).mkr, Mk = HC.gMakers(S), here = Mk.filter(function (p) { return p.hb === b; }), full = Mk.length >= HC.mkMax(S), t = !here.length && !full ? S.phase === 2 && HC.prodBays(S).some(function (q) { return q < b && !Mk.some(function (p) { return p.hb === q; }) && !byBay[q]; }) ? '' : S.phase === 2 && HC.headRuns(S) ? HC.ordui.bench(S, 1) : 'buy|+ Hire a maker|' + (Mk.length || G.lines.length ? 'For this bench' : 'For your own products') : here.length && !G.lines.length && !G.proj ? 'buy|+ Your own product|Pick one to make' : G.proj && G.proj.st === 'test' && b === HC.PROD ? 'buy|Prototype ready|Tap to try it' : here.some(function (p) { return p.at.k === 'idle' && !(p.out > 0); }) && G.lines.length ? 'free pidl|' + (HC.gFull(S) ? 'Shelves full|Starts when something sells' : 'Waiting|No cash for material') : '';
-          if (mv) html += '<div class="card free' + isT('bay', b) + '" style="left:' + x + 'px;top:' + (y - 30) + 'px">Product shop</div>'; else if (t) { t = t.split('|'); html += '<div class="card ' + t[0] + (t[0] === 'buy' ? ' pnew' : '') + '" style="left:' + x + 'px;top:' + (y - 32) + 'px"><b>' + t[1] + '</b><span class="st">' + t[2] + '</span></div>'; } return;
+          if (mv) html += '<div class="card free' + isT('bay', b) + '" style="left:' + x + 'px;top:' + (y - 30) + 'px">Product shop</div>'; else if (t) { t = t.split('|'); html += '<div data-t="bay|' + b + '" class="card ' + t[0] + (t[0] === 'buy' ? ' pnew' : '') + '" style="left:' + x + 'px;top:' + (y - 32) + 'px"><b>' + t[1] + '</b><span class="st">' + t[2] + '</span></div>'; } return;
         }
         if (!j) { drop(spEls, b); if (ui.drag && ui.drag.moved) html += '<div class="card free' + isT('bay', b) + '" style="left:' + x + 'px;top:' + (y - 30) + 'px">Free bench</div>'; return; }
         var J = I.job(S, j), z = L.depth['bay' + b + '.top'];
@@ -7397,23 +7405,23 @@ var full = !P.aim && HC.gShort(S);
       ['sales', 'admin'].forEach(function (d) {
         var la = A[d + '0'], lb = A[d + '1'], lx = S.co.up.office ? (la[0] + lb[0]) / 2 : la[0], ly = (S.co.up.office ? (la[1] + lb[1]) / 2 : la[1]) - 235;
         var on = d === 'sales' ? S.people.some(function (p) { return p.at.k === 'sales' && p.out <= 0; }) : I.interrupt(S).shield;
-        html += '<div class="card desk' + (on ? ' on' : '') + isT('desk', d) + '" style="left:' + sx(lx) + 'px;top:' + (sy(ly) - 12) + 'px">' + ui.ih(d === 'sales' ? 'phone' : 'owed', 'sm') + (d === 'sales' ? '<div class="pb"><i style="width:' + pct(S.co.leads / 16) + '%"></i></div>' : '') + '</div>';
+        html += '<div data-t="desk|' + d + '" class="card desk' + (on ? ' on' : '') + isT('desk', d) + '" style="left:' + sx(lx) + 'px;top:' + (sy(ly) - 12) + 'px">' + ui.ih(d === 'sales' ? 'phone' : 'owed', 'sm') + (d === 'sales' ? '<div class="pb"><i style="width:' + pct(S.co.leads / 16) + '%"></i></div>' : '') + '</div>';
       });
-      if (!S.co.up.office && !HC.fitOf(S, 'office')) html += '<div class="card buy' + isT('buy', 'office') + '" style="left:' + sx(A.admin1[0] + 30) + 'px;top:' + sy(A.admin1[1] - 250) + 'px"><b>+ Front office</b>' + money(HC.upCost(S, 'office')) + '</div>';
+      if (!S.co.up.office && !HC.fitOf(S, 'office')) html += '<div data-t="buy|office" class="card buy' + isT('buy', 'office') + '" style="left:' + sx(A.admin1[0] + 30) + 'px;top:' + sy(A.admin1[1] - 250) + 'px"><b>+ Front office</b>' + money(HC.upCost(S, 'office')) + '</div>';
       if (S.co.up.machine && (S.co.mdown > 0 || S.co.wear > 60)) {
         // the words are there for five seconds, long enough to read once; after that only the sign, with a ring that says how bad it is
         var mb = A['machine.label'], md = S.co.mdown > 0, mw = machWords(S, md), wr = Math.round(md ? 100 : S.co.wear);
         html += '<div class="card mch2 ' + (md ? 'late' : 'soon') + (mw ? '' : ' tiny') + '" style="--v:' + wr + '%;--rc:' + (md || wr >= 85 ? '#e5484d' : '#ffb422') + ';left:' + sx(mb[0]) + 'px;top:' + (sy(mb[1]) - 60) + 'px">' + ui.ih(md ? 'warn' : 'gear', 'sm') + (mw ? '<div><b>' + (md ? 'Machine broke down' : 'Machine needs a service') + '</b><span class="st">' + (md ? 'Slower work for ' + S.co.mdown + 'h' : 'Tap to service it, ' + money(HC.SERVICE)) + '</span></div>' : '') + '</div>';
       } else mach = null;
-      if (!S.co.up.machine && !HC.fitOf(S, 'machine')) { var ma = A['machine.label']; html += '<div class="card buy' + isT('buy', 'machine') + '" style="left:' + sx(ma[0]) + 'px;top:' + (sy(ma[1]) - 60) + 'px"><b>+ Machine</b>' + money(HC.upCost(S, 'machine')) + '</div>'; }
-      if (!S.co.up.ext && !HC.fitOf(S, 'ext') && A['knock.label'] && S.week >= 3) { var ka = A['knock.label']; html += '<div class="card buy' + isT('buy', 'ext') + '" style="left:' + sx(ka[0]) + 'px;top:' + (sy(ka[1]) - 20) + 'px"><b>+ Bigger workshop</b>' + money(HC.upCost(S, 'ext')) + '</div>'; }
-      if (S.co.up.ext && !S.co.up.front && !HC.fitOf(S, 'front')) { var fa = A['front.label']; html += '<div class="card buy' + isT('buy', 'front') + '" style="left:' + sx(fa[0]) + 'px;top:' + (sy(fa[1]) - 60) + 'px"><b>+ Shop front</b>' + money(HC.upCost(S, 'front')) + '</div>'; }
+      if (!S.co.up.machine && !HC.fitOf(S, 'machine')) { var ma = A['machine.label']; html += '<div data-t="buy|machine" class="card buy' + isT('buy', 'machine') + '" style="left:' + sx(ma[0]) + 'px;top:' + (sy(ma[1]) - 60) + 'px"><b>+ Machine</b>' + money(HC.upCost(S, 'machine')) + '</div>'; }
+      if (!S.co.up.ext && !HC.fitOf(S, 'ext') && A['knock.label'] && S.week >= 3) { var ka = A['knock.label']; html += '<div data-t="buy|ext" class="card buy' + isT('buy', 'ext') + '" style="left:' + sx(ka[0]) + 'px;top:' + (sy(ka[1]) - 20) + 'px"><b>+ Bigger workshop</b>' + money(HC.upCost(S, 'ext')) + '</div>'; }
+      if (S.co.up.ext && !S.co.up.front && !HC.fitOf(S, 'front')) { var fa = A['front.label']; html += '<div data-t="buy|front" class="card buy' + isT('buy', 'front') + '" style="left:' + sx(fa[0]) + 'px;top:' + (sy(fa[1]) - 60) + 'px"><b>+ Shop front</b>' + money(HC.upCost(S, 'front')) + '</div>'; }
       html += stallCard(S, sx, sy);
-      var hn = HC.handNow(S); if (hn) html += '<div class="card hnd' + isT('hand', 0) + '" style="left:' + sx(A.dock[0]) + 'px;top:' + sy(A.dock[1] - 205) + 'px">' + ui.cbadge(hn.client) + '<div><b>Hand it over</b><div class="pb"><i style="width:' + pct((hn.exp - S.t) / 9) + '%"></i></div></div></div>';
+      var hn = HC.handNow(S); if (hn) html += '<div data-t="hand|0" class="card hnd' + isT('hand', 0) + '" style="left:' + sx(A.dock[0]) + 'px;top:' + sy(A.dock[1] - 205) + 'px">' + ui.cbadge(hn.client) + '<div><b>Hand it over</b><div class="pb"><i style="width:' + pct((hn.exp - S.t) / 9) + '%"></i></div></div></div>';
       var gone = function (p) { return p.out > 0 ? p.out : !p.id && HC.dayOut(S) ? S.tied.h : 0; }, away = S.people.filter(gone);
       if (away.length) {
         var da = A.door, gr = {}; away.forEach(function (p) { var k = (p.course ? 'c' : p.id ? 'o' : 'y') + gone(p); (gr[k] = gr[k] || []).push(p); }); var gk = Object.keys(gr).sort(function (a, b) { return gr[b].length - gr[a].length; }), all = u.staff(S).length;
-        html += '<div class="card awy" style="left:' + sx(da[0] + 60) + 'px;top:' + sy(da[1] - 150) + 'px">' + gk.slice(0, 2).map(function (k) { var g = gr[k], c = k.charAt(0) === 'c', n = g.length; return '<div class="aw"><span class="af">' + g.slice(0, 3).map(function (p) { return ui.face(p.ch, 'sm'); }).join('') + '</span><div><b>' + (n >= all && n > 2 ? 'Everybody' : n > 2 ? n + ' people' : g.map(first).join(' and ')) + (c ? ' on a course' : k.charAt(0) === 'y' ? ' are out' : ' away') + '</b><span class="st">back in ' + gone(g[0]) + 'h</span></div></div>'; }).join('') + (gk.length > 2 ? '<span class="st">and ' + gk.slice(2).reduce(function (t, k) { return t + gr[k].length; }, 0) + ' more</span>' : '') + '</div>';
+        html += '<div data-t="away|' + away[0].id + '" class="card awy" style="left:' + sx(da[0] + 60) + 'px;top:' + sy(da[1] - 150) + 'px">' + gk.slice(0, 2).map(function (k) { var g = gr[k], c = k.charAt(0) === 'c', n = g.length; return '<div class="aw"><span class="af">' + g.slice(0, 3).map(function (p) { return ui.face(p.ch, 'sm'); }).join('') + '</span><div><b>' + (n >= all && n > 2 ? 'Everybody' : n > 2 ? n + ' people' : g.map(first).join(' and ')) + (c ? ' on a course' : k.charAt(0) === 'y' ? ' are out' : ' away') + '</b><span class="st">back in ' + gone(g[0]) + 'h</span></div></div>'; }).join('') + (gk.length > 2 ? '<span class="st">and ' + gk.slice(2).reduce(function (t, k) { return t + gr[k].length; }, 0) + ' more</span>' : '') + '</div>';
       }
       if (tgt && tgt.type === 'idle') { var ia = A['idle.label']; html += '<div class="card target" style="left:' + sx(ia[0]) + 'px;top:' + sy(ia[1] - 20) + 'px">Stand down</div>'; }
     } else if (S.phase === 3) {
@@ -7422,7 +7430,7 @@ var full = !P.aim && HC.gShort(S);
       HC.FLOORS[ui.floor].rooms.forEach(function (r) {
         var za = A[r + '.zone'], md = A[r + '.mid'], U = HC.node(r);
         if (HC.owns(S, r)) html += '<div class="card dept" style="left:' + sx(za[0]) + 'px;top:' + (sy(za[1]) - 8) + 'px;max-width:180px"><b>' + U.name + '</b>' + '' + '</div>';
-        else html += '<div class="card buy" style="left:' + sx(md[0]) + 'px;top:' + (sy(md[1]) - 20) + 'px"><b>+ ' + U.name + '</b>' + money(HC.upCost(S, r)) + '</div>';
+        else html += '<div data-t="buy|' + r + '" class="card buy" style="left:' + sx(md[0]) + 'px;top:' + (sy(md[1]) - 20) + 'px"><b>+ ' + U.name + '</b>' + money(HC.upCost(S, r)) + '</div>';
       });
     } else {
       var pr = HC.dept(S, 'prod'), sa = HC.dept(S, 'sales');
@@ -7440,7 +7448,7 @@ var full = !P.aim && HC.gShort(S);
     }
     if (S.phase === 2 && !ui.floor) {
       html += HC.bayui.render(S, P, sx, sy, tgt);
-      if (A['big.label'] && !HC.fitOf(S, 'big2')) { var ba = A['big.label']; html += '<div class="card buy' + isT('buy', 'big2') + '" style="left:' + sx(ba[0]) + 'px;top:' + (sy(ba[1]) - 20) + 'px"><b>+ The whole floor</b>' + money(HC.upCost(S, 'big2')) + '</div>'; }
+      if (A['big.label'] && !HC.fitOf(S, 'big2')) { var ba = A['big.label']; html += '<div data-t="buy|big2" class="card buy' + isT('buy', 'big2') + '" style="left:' + sx(ba[0]) + 'px;top:' + (sy(ba[1]) - 20) + 'px"><b>+ The whole floor</b>' + money(HC.upCost(S, 'big2')) + '</div>'; }
       html += stallCard(S, sx, sy);
     }
     // walk-ins waiting on the floor
@@ -7453,18 +7461,18 @@ var full = !P.aim && HC.gShort(S);
       else if (A[at.a]) pos = [A[at.a][0] + (at.a === 'door' ? 60 : 0), A[at.a][1] - (at.a === 'door' ? 175 : 115)];
       if (!pos) return;
       ui.popHits.push({ id: q.id, x: pos[0], y: pos[1] });
-      html += '<div class="pop al" style="left:' + sx(pos[0]) + 'px;top:' + sy(pos[1]) + 'px;--p:' + Math.round((q.expT - S.t) / (q.expT - q.t0) * 100) + '" data-pop="' + q.id + '">' + ui.ih(PIC[q.k] || 'warn') + '<span>' + esc(v.title) + '</span></div>';
+      html += '<div class="pop al" style="left:' + sx(pos[0]) + 'px;top:' + sy(pos[1]) + 'px;--p:' + Math.round((q.expT - S.t) / (q.expT - q.t0) * 100) + '" data-n="' + (ui.popHits.length - 1) + '" data-pop="' + q.id + '">' + ui.ih(PIC[q.k] || 'warn') + '<span>' + esc(v.title) + '</span></div>';
     });
     if (S.phase === 2 && S.p2.props) S.p2.props.forEach(function (q) {
       var o = P[S.d[HC.PROPS2[q.kind].k].head]; if (!o) return;
       var pos = [o.x + 50 * sc, o.y - 150 * sc];
       ui.popHits.push({ id: q.id, x: pos[0], y: pos[1], prop: true });
-      html += '<div class="pop al" style="left:' + sx(pos[0]) + 'px;top:' + sy(pos[1]) + 'px;--p:' + Math.round((q.expT - S.t) / (q.expT - q.t0) * 100) + '" data-prop="' + q.id + '">' + ui.ih('chat') + '<span>' + esc(first(u.person(S, S.d[HC.PROPS2[q.kind].k].head))) + ' wants a word</span></div>';
+      html += '<div class="pop al" style="left:' + sx(pos[0]) + 'px;top:' + sy(pos[1]) + 'px;--p:' + Math.round((q.expT - S.t) / (q.expT - q.t0) * 100) + '" data-n="' + (ui.popHits.length - 1) + '" data-prop="' + q.id + '">' + ui.ih('chat') + '<span>' + esc(first(u.person(S, S.d[HC.PROPS2[q.kind].k].head))) + ' wants a word</span></div>';
     });
     if (S.phase === 2 && !ui.floor && S.dash) S.dash.list.forEach(function (q) {
       var o = A[callAt(q)], C = HC.CALLS[q.c0]; if (!o) return; var pos = [o[0] + 6 * sc, o[1] - 168 * sc];
       ui.popHits.push({ id: q.id, x: pos[0], y: pos[1], dash: true });
-      html += '<div class="pop cl' + (S.dash.on ? ' wt' : '') + '" style="left:' + sx(pos[0]) + 'px;top:' + sy(pos[1]) + 'px;--p:' + Math.round((q.expT - S.t) / (q.expT - q.t0) * 100) + '">' + ui.ih(C.ic, 'sm') + '<span>' + C.t + '</span></div>';
+      html += '<div data-n="' + (ui.popHits.length - 1) + '" class="pop cl' + (S.dash.on ? ' wt' : '') + '" style="left:' + sx(pos[0]) + 'px;top:' + sy(pos[1]) + 'px;--p:' + Math.round((q.expT - S.t) / (q.expT - q.t0) * 100) + '">' + ui.ih(C.ic, 'sm') + '<span>' + C.t + '</span></div>';
     });
     if (S.phase === 3 && !ui.view) html += HC.map.pins(S, sx, sy);
     var sig = patch(over, html) + '|' + ui.LW + 'x' + ui.LH + ui.traySig.length + ($('#news')._h || '').length + (ui.floor || 0) + (ui.view || 0); renderFloors(S); if (HC.tidy && (sig !== tidySig || ui.drag || S !== tidyS)) { tidySig = sig; tidyS = S; HC.tidy(over, $('#sceneWrap'), ['#floors button', '#news', '#advice', '#tfold', '#zoom']); }
@@ -7761,7 +7769,22 @@ var full = !P.aim && HC.gShort(S);
     return z;
   }
   var PIC = { walkin: 'cash', salesman: 'hammer', tip: 'bolt', chat: 'mood', photo: 'phone', referral: 'clients', late: 'clock', radio: 'bell', school: 'train', steel: 'box', retainer: 'clients' };
-  function hitPop(pt) { var r = 34 / ui.k, best = null; ui.popHits.forEach(function (h) { if (Math.hypot(pt.x - h.x, pt.y - h.y) <= r) best = h; }); return best; }
+  // bubbles, faces and tags are pressed where they are drawn. They get nudged apart after drawing, so their place comes from the screen and not from the sums.
+  // whatever the pointer is really on comes first, the nearest middle if two overlap. A near miss counts too, unless it lands on a sign
+  function overAt(pt) {
+    if (!over) return null; var o = ui.rect(wrap), x = pt.x * ui.k + ui.ox + o.left, y = pt.y * ui.k + ui.oy + o.top, on = null, od = 9, near = null, nd = 1, card = false;
+    [].forEach.call(over.querySelectorAll('.card'), function (c) { if (!card && inside(c, { x: x, y: y })) card = true; });
+    [].forEach.call(over.querySelectorAll('[data-n]'), function (e) {
+      var q = ui.rect(e), dx = Math.abs(x - q.left - q.width / 2), dy = Math.abs(y - q.top - q.height / 2), a = q.width / 2, b = q.height / 2, box = e.classList.contains('opt'), d = box ? Math.max(dx / a, dy / b) : Math.hypot(dx / a, dy / b), t = e.querySelector('span'), m = box ? Math.max(dx / (a + 6), dy / Math.max(b + 6, 20)) : Math.hypot(dx, dy) / Math.max(a + 6, 22);
+      if (t && inside(t, { x: x, y: y })) d = Math.min(d, 0.9); if (d <= 1 && d < od) { od = d; on = e; } if (m <= 1 && m < nd) { nd = m; near = e; }
+    });
+    return on || (card ? null : near);
+  }
+  ui.overAt = overAt;
+  function hitPop(pt) {
+    var e = overAt(pt); if (e) return e.classList.contains('mch') ? null : ui.popHits[+e.dataset.n] || null; var r = 30 / ui.k, o = ui.rect(wrap), p = { x: pt.x * ui.k + ui.ox + o.left, y: pt.y * ui.k + ui.oy + o.top }, best = null; if ([].some.call(over ? over.querySelectorAll('.card') : [], function (c) { return inside(c, p); })) return null;
+    ui.popHits.forEach(function (h) { if (h.bare && Math.hypot(pt.x - h.x, pt.y - h.y) <= r) best = h; }); return best;
+  }
   // the card over a bay or a bench is part of it: a press or a drop on the card always counts, by the pointer or by the middle of whoever you carry
   function hitCard(e, held) {
     if (!over || ui.S.phase > 2 || ui.floor) return null; var p = ui.pt(e), L = [].slice.call(over.querySelectorAll('.card[data-bay],.card[data-bn]')), gs = Math.max(0.46, Math.min(0.95, ui.k * 1.3)), T = held ? [p, { x: p.x, y: p.y + (e.pointerType !== 'mouse' ? -70 : 62) * gs }] : [p], i, c;
@@ -7833,7 +7856,7 @@ var full = !P.aim && HC.gShort(S);
       // a second finger means zoom: put down whoever was being carried
       if (pinch || Object.keys(fingers).length === 2) { if (ui.drag) endDrag(e, true); if (!pinch) pinch = pinchNow(); try { wrap.setPointerCapture(e.pointerId); } catch (x) {} return; }
     }
-    var pt = toStage(e), h = hitPop(pt) || ui.S.phase === 3 ? null : hitPerson(pt), k3 = ui.S.phase === 3 && !ui.view && HC.map.hit ? HC.map.hit(pt) : null; if (k3) h = { type: 'k3', id: 'k3' }; var cid = null; if (h && h.type === 'crew') { cid = +h.id.split('_')[2] || null; if (!cid || ui.S.phase !== 2 || ui.floor) h = null; } else if (h && ui.S.phase === 2 && h.id !== 0 && !(u.person(ui.S, h.id) || {}).mkr) h = null;
+    var pt = toStage(e), hp0 = hitPop(pt), h = hp0 || ui.S.phase === 3 ? null : hitPerson(pt), k3 = !hp0 && ui.S.phase === 3 && !ui.view && HC.map.hit ? HC.map.hit(pt) : null; if (k3) h = { type: 'k3', id: 'k3' }; var cid = null; if (h && h.type === 'crew') { cid = +h.id.split('_')[2] || null; if (!cid || ui.S.phase !== 2 || ui.floor) h = null; } else if (h && ui.S.phase === 2 && h.id !== 0 && !(u.person(ui.S, h.id) || {}).mkr) h = null;
     ui.drag = { cid: cid, k3: k3, id: h ? h.id : null, sx: ui.pt(e).x, sy: ui.pt(e).y, moved: false, pt: pt, target: null, info: null, cx0: ui.cx, cy0: ui.cy };
     try { wrap.setPointerCapture(e.pointerId); } catch (x) {}
   });
@@ -7883,7 +7906,7 @@ var full = !P.aim && HC.gShort(S);
     var pt = toStage(e), hp = hitPop(pt); if (hp) return hp.dash ? HC.panels.dash(hp.id) : hp.tug ? HC.panels.tug(hp.id) : hp.op ? HC.panels.op3() : hp.pin ? HC.panels.pin3(hp.id) : hp.prop ? HC.panels.prop(hp.id) : HC.panels.pop(hp.id);
     // a card that says something is wrong, or the stall's: a press on the card itself always counts, wherever it had to move to
     var up = ui.pt(e), sg = signAt(up); if (sg) return HC.panels[sg.p](sg.a);
-    var h = hitCard(e) || hitPerson(pt) || hitZone(pt);
+    var h = signT(up) || hitCard(e) || hitPerson(pt) || hitZone(pt);
     if (!h) return;
     if (h.type === 'person') HC.panels.person(h.id); else if (h.type === 'crew') { var kq = h.id.split('_'), cw = HC.who(ui.S, +kq[2]); if (cw) HC.panels.crew(cw.id); else HC.panels.dept(kq[1]); }
     else if (h.type === 'campus') HC.panels.upgrades(); else if (h.type === 'big') HC.panels.big(); else if (h.type === 'region') { var hs = HC.siteAt(ui.S, h.id); if (hs) HC.panels.site(hs.id); else HC.panels.region(h.id); }
@@ -7891,9 +7914,12 @@ var full = !P.aim && HC.gShort(S);
     else if (h.type === 'con') { var cc = HC.bayui.con(ui.S, h.id); if (cc) HC.panels.contract(cc.id); else if (ui.S.p2.tenders.length) HC.panels.tender(ui.S.p2.tenders[0].id); else ui.say('A free bay. The next contract you win gets built here.'); }
     else if (h.type === 'hand') HC.panels.handing(); else if (h.type === 'goods') HC.panels.goods(); else if (h.type === 'gnew') HC.panels.newGood(); else if (h.type === 'mach') HC.panels.machine(); else if (h.type === 'buy') HC.panels.buy(h.id); else if (h.type === 'fit') HC.panels.fit(h.id); else if (h.type === 'door') HC.panels.door(h.id);
     else if (h.type === 'desk') ui.say(h.id === 'sales' ? 'Sales desk: the bar fills, then an enquiry arrives.' : 'Admin desk: chases money, cuts your interruptions.');
+    else if (h.type === 'away') HC.panels.person(h.id);
     else if (h.type === 'idle') ui.say('Coffee corner: idle, on full pay.');
     else if (h.type === 'dept') HC.panels.dept(h.id);
   }
+  // every other sign carries what it stands for, and a press anywhere on it counts. The one drawn last is on top
+  function signT(p) { var c = [].slice.call(over.querySelectorAll('.card[data-t]')).filter(function (z) { return inside(z, p); }).pop(); if (!c) return null; var t = c.dataset.t.split('|'); return { type: t[0], id: /^\d+$/.test(t[1]) ? +t[1] : t[1], el: c }; }
   // signs that hang away from the thing they are about: a press on the sign itself always counts
   var SIGNS = [['.mch2', 'machine'], ['.shp', 'goods'], ['.dept.d-prod', 'dept', 'prod'], ['.dept.d-sales', 'dept', 'sales'], ['.dept.d-admin', 'dept', 'admin']];
   function signAt(p) {
@@ -7904,9 +7930,9 @@ var full = !P.aim && HC.gShort(S);
   function inside(el, p) { var r = ui.rect(el); return p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom; }
   function hover() {
     var S = ui.S, p = hovAt, el = null, cur = '', h, pt, hp; if (p && S && stage && over && !ui.modal && !ui.late && !ui.drag) {
-      var cards = [].slice.call(over.querySelectorAll('.card')).filter(function (c) { return inside(c, p); }), sign = (signAt(p) || {}).el, r = ui.rect(wrap); pt = { x: (p.x - r.left - ui.ox) / ui.k, y: (p.y - r.top - ui.oy) / ui.k };
+      var cards = [].slice.call(over.querySelectorAll('.card')).filter(function (c) { return inside(c, p); }), sign = (signAt(p) || signT(p) || {}).el, r = ui.rect(wrap); pt = { x: (p.x - r.left - ui.ox) / ui.k, y: (p.y - r.top - ui.oy) / ui.k };
       var pop = [].slice.call(over.querySelectorAll('.pop.al,.mgchip')).filter(function (c) { return inside(c, p); })[0];
-      var bc = cards.filter(function (c) { return c.dataset.bay !== undefined || c.dataset.bn !== undefined; }).pop(); if (pop) { el = pop; cur = 'pointer'; } else if (bc && S.phase < 3 && !ui.floor) { el = bc; cur = 'pointer'; h = bc.dataset.bay !== undefined ? { type: 'con', id: +bc.dataset.bay } : { type: 'bay', id: +bc.dataset.bn }; } else if (sign) { el = sign; cur = 'pointer'; } else if (hitPop(pt)) cur = 'pointer';
+      var bc = cards.filter(function (c) { return c.dataset.bay !== undefined || c.dataset.bn !== undefined; }).pop(); if (pop) { el = pop; cur = 'pointer'; } else if (bc && S.phase < 3 && !ui.floor) { el = bc; cur = 'pointer'; h = bc.dataset.bay !== undefined ? { type: 'con', id: +bc.dataset.bay } : { type: 'bay', id: +bc.dataset.bn }; } else if (hitPop(pt)) { cur = 'pointer'; el = overAt(pt); } else if (S.phase === 3 && !ui.view && HC.map.hit && HC.map.hit(pt)) { cur = 'grab'; el = overAt(pt); } else if (sign) { el = sign; cur = 'pointer'; }
       else if (S.phase === 3 && !ui.view && HC.map.hit && HC.map.hit(pt)) cur = 'grab';
       else { hp = S.phase === 3 ? null : hitPerson(pt); if (hp) { cur = 'grab'; if (hp.type === 'person') el = over.querySelector('.tag[data-p="' + hp.id + '"]'); } else { h = hitZone(pt); if (h && h.type !== 'idle' && h.type !== 'desk' && !(h.type === 'bay' && h.id < HC.PROD && !bayJob(h.id))) { cur = 'pointer'; el = cards.filter(function (c) { return !c.matches('.desk,.awy'); }).pop() || null; } } }
     }
@@ -8033,7 +8059,7 @@ var full = !P.aim && HC.gShort(S);
     for (var b = 0; b < 4; b++) {
       var c = B.con(S, b), m = A['bay' + b + '.mid'], la = A['bay' + b + '.label'], e = els[b], z = D['bay' + b + '.mid']; if (!m) return h; var x = sx(la[0]), y = sy(la[1]) + (b > 1 ? 6 : 26), tight = ui.k * sc < 0.62 && !on2(b), sm = ui.LW < 960 && !on2(b), mini = sm && dr, on = tgt && tgt.type === 'con' && tgt.id === b ? ' target' : '';
       if (!c || hold[b] > now) { if (e) { e.remove(); delete els[b]; } if (sp[b]) { sp[b].remove(); delete sp[b]; } }
-      if (!c) { x = sx(m[0]); y = sy(m[1]) + 34; if (b >= n) { if (ui.LW >= 960 && !HC.fitOf(S, 'yard') && (HC.owns(S, 'crane') || S.week - S.p2.since > 5)) h += '<div class="card buy" style="left:' + x + 'px;top:' + (y - 44) + 'px"><b>+ Fourth bay</b>' + ui.short(HC.upCost(S, 'yard')) + '</div>'; } else h += '<div data-bay="' + b + '" class="card fbay' + (S.p2.tenders.length ? ' ask' : '') + '" style="left:' + x + 'px;top:' + (y - 44) + 'px">' + (S.p2.tenders.length && !sm ? 'Free bay. Bid for a contract' : 'Free bay') + '</div>'; continue; }
+      if (!c) { x = sx(m[0]); y = sy(m[1]) + 34; if (b >= n) { if (ui.LW >= 960 && !HC.fitOf(S, 'yard') && (HC.owns(S, 'crane') || S.week - S.p2.since > 5)) h += '<div data-t="buy|yard" class="card buy" style="left:' + x + 'px;top:' + (y - 44) + 'px"><b>+ Fourth bay</b>' + ui.short(HC.upCost(S, 'yard')) + '</div>'; } else h += '<div data-bay="' + b + '" class="card fbay' + (S.p2.tenders.length ? ' ask' : '') + '" style="left:' + x + 'px;top:' + (y - 44) + 'px">' + (S.p2.tenders.length && !sm ? 'Free bay. Bid for a contract' : 'Free bay') + '</div>'; continue; }
       if (!(hold[b] > now)) {
         var k = key(c), q = B.pic(k); if (!e) { e = els[b] = document.createElement('img'); e.className = 'piece bld'; e.alt = ''; st.appendChild(e); }
         if (e.dataset.f !== k + c.id) {
@@ -8220,13 +8246,13 @@ var full = !P.aim && HC.gShort(S);
     HC.REG.forEach(function (R, r) {
       var s = HC.siteAt(S, r), w = HC.bwAt(S, r), p = L.anchors['l' + r], pos = 'left:' + sx(p[0]) + 'px;top:' + (sy(p[1]) - 4) + 'px', T = s && s.told, G = s && w > 0 ? HC.tug(S, s) : null;
       if (s) h += '<div data-r="' + r + '" class="card dept reg' + (T && T.sign ? ' soon' : '') + vd(r) + '" style="' + pos + '"><b>' + R.name + '</b>' + vt(r) + (tiny || !T ? '' : '<span class="' + (T.ebitda < 0 ? 'neg' : 'pos') + '">' + (T.ebitda < 0 ? '' : '+') + short(T.ebitda) + '</span>') + (G ? M.rope(G) : T ? '<div class="pb mo"><i class="' + moodCls(T.mood) + '" style="width:' + T.mood + '%"></i></div>' : '') + (T && T.sign ? ui.ih('warn', 'sgn', 'Something is off') : '') + '</div>';
-      else h += '<div data-r="' + r + '" class="card reg ' + (S.p3.seen[r] ? 'buy' : 'free') + (w > 0 ? ' theirs' : '') + vd(r) + '" style="' + pos + '"><b>' + R.name + '</b>' + vt(r) + (S.p3.ground && S.p3.ground[r] > 0 ? '<div class="pb gr" title="How ready the town is for you"><i style="width:' + Math.round(S.p3.ground[r]) + '%"></i></div>' : '') + (tiny || !S.p3.seen[r] ? '' : '+ ' + short(HC.setup3(S, r))) + (S.p3.seen[r] ? '' : ui.ih('q', 'sgn', 'Not scouted')) + '</div>';
-      if (G) { var a = X.toScreen(L, [reg(r)[0], reg(r)[1] + 0.5], 0.2); ui.popHits.push({ id: s.id, x: a[0], y: a[1], tug: true }); }
+      else h += '<div data-r="' + r + '" class="card reg ' + (S.p3.seen[r] ? 'buy' : 'free') + (w > 0 ? ' theirs' : '') + vd(r) + '" style="' + pos + '"><b>' + R.name + '</b>' + vt(r) + (S.p3.ground && S.p3.ground[r] > 0 ? '<div class="pb grd" title="How ready the town is for you"><i style="width:' + Math.round(S.p3.ground[r]) + '%"></i></div>' : '') + (tiny || !S.p3.seen[r] ? '' : '+ ' + short(HC.setup3(S, r))) + (S.p3.seen[r] ? '' : ui.ih('q', 'sgn', 'Not scouted')) + '</div>';
+      if (G) { var a = X.toScreen(L, [reg(r)[0], reg(r)[1] + 0.5], 0.2); ui.popHits.push({ id: s.id, x: a[0], y: a[1], tug: true, bare: 1 }); }
     });
     var ca = M.campusAt(), nu = Object.keys(HC.UP3).filter(function (k) { return HC.has3(S, k); }).length, B3 = S.p3.big; if (ca) h += '<div data-r="up" class="card reg cmpl" style="left:' + sx(ca.x - 60) + 'px;top:' + (sy(ca.top + ca.h * 0.86)) + 'px"><b>Campus</b>' + (tiny ? '' : nu + ' of ' + Object.keys(HC.UP3).length) + '</div>';
-    if (B3) { Object.keys(B3.done).forEach(function (k) { var p = M.bigAt(k); if (p) h += '<div class="card reg ' + (B3.done[k].who === 'me' ? 'cmpl' : 'theirs') + '" style="left:' + sx(p[0]) + 'px;top:' + sy(p[1] + 96) + 'px"><b>' + HC.BIG[k].name.replace('The ', '').replace(/^./, function (c) { return c.toUpperCase(); }) + '</b></div>'; }); if (B3.cur) { var pb = M.bigAt(B3.cur.k); h += '<div data-r="big" class="card reg cmpl" style="left:' + sx(pb[0]) + 'px;top:' + sy(pb[1] + 96) + 'px"><b>' + HC.BIG[B3.cur.k].name + '</b><div class="pb"><i style="width:' + Math.round(B3.cur.h / B3.cur.need * 100) + '%"></i></div></div>'; } }
+    if (B3) { Object.keys(B3.done).forEach(function (k) { var p = M.bigAt(k); if (p) h += '<div data-r="big" class="card reg ' + (B3.done[k].who === 'me' ? 'cmpl' : 'theirs') + '" style="left:' + sx(p[0]) + 'px;top:' + sy(p[1] + 96) + 'px"><b>' + HC.BIG[k].name.replace('The ', '').replace(/^./, function (c) { return c.toUpperCase(); }) + '</b></div>'; }); if (B3.cur) { var pb = M.bigAt(B3.cur.k); h += '<div data-r="big" class="card reg cmpl" style="left:' + sx(pb[0]) + 'px;top:' + sy(pb[1] + 96) + 'px"><b>' + HC.BIG[B3.cur.k].name + '</b><div class="pb"><i style="width:' + Math.round(B3.cur.h / B3.cur.need * 100) + '%"></i></div></div>'; } }
     if (!S.p3.bw || !S.p3.bw.own) { var q = L.anchors.lhq; h += '<div data-r="hq" class="card reg theirs hq" style="left:' + sx(q[0]) + 'px;top:' + sy(q[1]) + 'px"><b>Brightwell</b></div>'; }
-    var o = S.p3.bw && S.p3.bw.op; if (o) { var c = along(path('hq', o.r), 1 - o.left / o.h), z = X.toScreen(L, c.w, 0.95); ui.popHits.push({ id: 0, x: z[0], y: z[1], op: true }); if (o.left / o.h > 0.32) h += '<div class="opt" style="left:' + sx(z[0]) + 'px;top:' + sy(z[1]) + 'px">' + HC.REG[o.r].name + ' ' + o.left + 'h</div>'; }
+    var o = S.p3.bw && S.p3.bw.op; if (o) { var c = along(path('hq', o.r), 1 - o.left / o.h), z = X.toScreen(L, c.w, 0.95); ui.popHits.push({ id: 0, x: z[0], y: z[1], op: true, bare: 1 }); if (o.left / o.h > 0.32) h += '<div class="opt" data-n="' + (ui.popHits.length - 1) + '" style="left:' + sx(z[0]) + 'px;top:' + sy(z[1]) + 'px">' + HC.REG[o.r].name + ' ' + o.left + 'h</div>'; }
     var mi = S.p3.bw && S.p3.bw.mine; if (mi) { var c2 = along(path(mi.from === mi.r ? 0 : mi.from, mi.r), 1 - mi.left / mi.h), z2 = X.toScreen(L, c2.w, 0.95); if (mi.left / mi.h > 0.32) h += '<div class="opt us" style="left:' + sx(z2[0]) + 'px;top:' + sy(z2[1]) + 'px">' + HC.REG[mi.r].name + ' ' + mi.left + 'h</div>'; }
     return M.crewOver ? h + M.crewOver(S, sx, sy, tiny) : h;
   };
@@ -8235,7 +8261,7 @@ var full = !P.aim && HC.gShort(S);
   M.pins = function (S, sx, sy) {
     var n = {}, h = '';
     S.p3.pins.forEach(function (q) { var v = HC.pinView(S, q); if (!v.ok) return; var i = n[v.r] = (n[v.r] || 0) + 1, a = L.anchors['r' + v.r], s = HC.siteAt(S, v.r), x = a[0] - 20 + (i - 1) * 74, y = a[1] - (s ? [80, 105, 135][M.level(s)] : HC.bwAt(S, v.r) > 0 ? 120 : 75) - 34;
-      ui.popHits.push({ id: q.id, x: x, y: y, pin: true }); h += '<div class="pop' + (q.held ? ' held' : '') + '" style="left:' + sx(x) + 'px;top:' + sy(y) + 'px;--p:' + (q.held ? 100 : Math.round((q.expT - S.t) / (q.expT - q.t0) * 100)) + '"><b>' + (q.held ? '&#10003;' : '!') + '</b></div>'; });
+      ui.popHits.push({ id: q.id, x: x, y: y, pin: true }); h += '<div data-n="' + (ui.popHits.length - 1) + '" class="pop' + (q.held ? ' held' : '') + '" style="left:' + sx(x) + 'px;top:' + sy(y) + 'px;--p:' + (q.held ? 100 : Math.round((q.expT - S.t) / (q.expT - q.t0) * 100)) + '"><b>' + (q.held ? '&#10003;' : '!') + '</b></div>'; });
     return h;
   };
   // looking inside a site: the same room as phase 2, with this site's people in it
@@ -8308,7 +8334,7 @@ var full = !P.aim && HC.gShort(S);
   // the faces: yours, one for each crew, and the people who run your sites
   M.crewOver = function (S, sx, sy, tiny) {
     if (!S.p3.crews) return ''; var h = '', dr = ui.drag && ui.drag.moved && ui.drag.k3; HIT = [];
-    function chip(k, x, y, ch, cls, inner, label, attr) { HIT.push({ k: k.k, id: k.id, x: x, y: y, ch: ch, label: label, r: k.k === 'crew' || k.k === 'you' ? 27 : 17 }); if (dr && dr.k === k.k && dr.id === k.id) return; h += '<div class="mch ' + cls + '" ' + (attr || '') + ' style="left:' + x + 'px;top:' + y + 'px">' + ui.face(ch) + (inner || '') + '</div>'; }
+    function chip(k, x, y, ch, cls, inner, label, attr) { HIT.push({ k: k.k, id: k.id, x: x, y: y, ch: ch, label: label, r: k.k === 'crew' || k.k === 'you' ? 27 : 17 }); if (dr && dr.k === k.k && dr.id === k.id) return; h += '<div data-n="' + (HIT.length - 1) + '" class="mch ' + cls + '" ' + (attr || '') + ' style="left:' + x + 'px;top:' + y + 'px">' + ui.face(ch) + (inner || '') + '</div>'; }
     HC.REG.forEach(function (R, r) {
       var s = HC.siteAt(S, r), p = L.anchors['l' + r]; if (!s) return; var m = u.person(S, s.mgr), P = [{ k: 'mgr', id: s.id, p: m }].concat(s.deps.map(function (d) { return { k: 'dep', id: d.id, p: u.person(S, d.id), d: d }; })).filter(function (z) { return z.p; }), w = tiny ? 21 : 27, x0 = sx(p[0]) - (P.length - 1) * w / 2;
       P.forEach(function (z, i) { chip(z, x0 + i * w, sy(p[1]) - 15, z.p.ch, z.k + (z.d && z.d.ready >= 100 ? ' rdy' : ''), z.d ? '<i style="--v:' + Math.round(z.d.ready) + '%"></i>' : '', first(z.p) + (z.d ? ', deputy, ' + Math.round(z.d.ready) + '% ready' : ', runs ' + R.name)); });
@@ -8317,8 +8343,8 @@ var full = !P.aim && HC.gShort(S);
     var yw = X.toScreen(L, Q.you()); chip({ k: 'you' }, sx(yw[0]), sy(yw[1] - LIFT), S.people[0].ch, 'you', '<em>You</em>', 'You', 'data-cw="you"');
     return h;
   };
-  M.hits = function () { return HIT.map(function (q) { return { x: (q.x - ui.ox) / ui.k, y: (q.y - ui.oy) / ui.k }; }); };
-  M.hit = function (pt) { var x = pt.x * ui.k + ui.ox, y = pt.y * ui.k + ui.oy, b = null, bd = 1; HIT.forEach(function (q) { var d = Math.hypot(q.x - x, q.y - y) / q.r; if (d < bd || b && d < 1 && q.k !== 'mgr' && q.k !== 'dep' && (b.k === 'mgr' || b.k === 'dep')) { bd = d; b = q; } }); return b; };
+  M.hits = function () { var o = ui.rect(document.querySelector('#sceneWrap')); return HIT.map(function (q, i) { var e = document.querySelector('#over .mch[data-n="' + i + '"]'), r = e && ui.rect(e); return { x: ((r ? r.left - o.left + r.width / 2 : q.x) - ui.ox) / ui.k, y: ((r ? r.top - o.top + r.height / 2 : q.y) - ui.oy) / ui.k }; }); };
+  M.hit = function (pt) { var e = ui.overAt(pt); return e && e.classList.contains('mch') ? HIT[+e.dataset.n] || null : null; };
   // what dropping somebody on a place would do. t is short, for the label on the place
   function verdict(S, k, r) {
     var G = S.p3, s = r === 'big' ? null : HC.siteAt(S, r), R = r === 'big' ? null : HC.REG[r], c, h, J;
@@ -8561,7 +8587,7 @@ var full = !P.aim && HC.gShort(S);
   var HC = window.HC, u = HC.u, ui = HC.ui, esc = ui.esc, money = u.money, first = u.first;
   var $ = function (s) { return document.querySelector(s); };
   var P = HC.panels = {};
-  var KEY = 'headcount.save.v1', VERSION = 'v0.58.3';
+  var KEY = 'headcount.save.v1', VERSION = 'v0.58.4';
   var handlers = {}, onClose = null;
 
   function open(html, h, wide, lock) {
@@ -9028,7 +9054,7 @@ var full = !P.aim && HC.gShort(S);
   // a big job for the town: the picture, the money, and how much of every site to give it
   function bigPic(k) { return '<div class="bigp"><img alt="" src="' + window.HC_ART.img['k_' + k + '.png'] + '"></div>'; }
   P.big = function () {
-    var S = ui.S, B = HC.bigOf(S), c = B.cur, o = B.offer, q = c || o; if (!q) return; var D = HC.BIG[q.k], h = hd(hi('trophy'), D.name, 'A big job ' + D.at), wk = Math.round(q.need / Math.max(1, HC.bigRate(S)));
+    var S = ui.S, B = HC.bigOf(S), c = B.cur, o = B.offer, q = c || o; if (!q) { var dn = Object.keys(B.done); if (dn.length) open(hd(hi('trophy'), 'Big jobs', dn.length + ' built') + dn.map(function (k) { return '<div class="cand"><div class="g"><b>' + HC.BIG[k].name + '</b><br>' + (B.done[k].who === 'me' ? '<span class="pos">Yours: ' + HC.BIG[k].d.replace(/^./, function (z) { return z.toLowerCase(); }) + '</span>' : '<span class="dim">Brightwell built it</span>') + '</div></div>'; }).join('') + '<div class="btns">' + closeBtn() + '</div>', {}); return; } var D = HC.BIG[q.k], h = hd(hi('trophy'), D.name, 'A big job ' + D.at), wk = Math.round(q.need / Math.max(1, HC.bigRate(S)));
     h += bigPic(q.k) + '<div class="note g">' + xi('star') + 'Whoever builds it keeps this for good: ' + D.d.replace(/^./, function (z) { return z.toLowerCase(); }) + '.</div>';
     if (o) { var tot = 0; S.p3.sites.forEach(function (s) { tot += (s.truth ? s.truth.out : HC.siteWeek(S, s).out); });
       h += '<p class="story">' + D.ask + '</p><div class="tiles t3">' + tile('Hours of work', o.need.toLocaleString('en-US'), '', 'var(--teal)') + tile('Weeks to do it', o.weeks, '', 'var(--amber)') + tile('They pay', short(o.pay), '', 'var(--good)') + '</div><p class="dim">A third of what your sites make would finish it in about ' + Math.ceil(o.need / Math.max(1, tot * 0.3)) + ' weeks. If you leave it, Brightwell will probably build it.</p><div class="btns col">';
@@ -9139,7 +9165,7 @@ var full = !P.aim && HC.gShort(S);
   };
   P.pin3 = function (id) {
     var S = ui.S, q = S.p3.pins.filter(function (z) { return z.id === id; })[0]; if (!q) return; var v = HC.pinView(S, q); if (!v.ok) return;
-    if (q.held) return ui.say('You\'re on your way.');
+    if (q.held) return P.week3();
     function b(c, l, d, pri, dis) { return l ? '<button data-do="p" data-c="' + c + '"' + (pri ? ' class="pri"' : '') + (dis ? ' disabled' : '') + '><b>' + esc(l) + '</b>' + (d ? '<small>' + esc(d) + '</small>' : '') + '</button>' : ''; }
     var h = hd(v.face ? ui.face(v.face.ch) : hi('star'), esc(v.title), HC.REG[v.r].name + ' · ' + ui.lefts(v.left)) + '<p class="story">' + esc(v.line) + '</p>' + (v.d ? '<p>' + esc(v.d) + '</p>' : '');
     h += '<div class="btns col">' + b('go', v.go && v.go + ' · ' + HC.dist(S, HC.REG[v.r]) + 'd', v.goD, true) + b('phone', v.phone, v.phoneD, !v.go, v.dis) + b('no', v.no, v.noD) + '</div>';
@@ -9928,7 +9954,7 @@ var full = !P.aim && HC.gShort(S);
       if (!box && cr[f.k]) { cr[f.k].remove(); delete cr[f.k]; }
       if (on && ui.running && !X.calm) { if (!sp[f.k]) { sp[f.k] = document.createElement('div'); sp[f.k].className = 'spark bs s' + (typeof HC.fitTrade(f.k) === 'number' ? HC.fitTrade(f.k) : 1); sp[f.k].innerHTML = '<i></i><i></i><i></i>'; st.appendChild(sp[f.k]); } sp[f.k].style.left = s.c[0] + (S.t % 3 - 1) * s.B.w * 0.2 + 'px'; sp[f.k].style.top = s.c[1] - s.B.h * (0.15 + 0.5 * open) + 'px'; sp[f.k].style.zIndex = X.zOf(X.depthOf(s.w) + 0.4); } else if (sp[f.k]) { sp[f.k].remove(); delete sp[f.k]; }
       var line = tgt && tgt.info || (n || f.men ? '<b class="nd">' + HC.fitLeft(S, f.k) + 'h</b>' + (small ? '' : ' left') : small ? '0/' + (S.phase === 1 ? 3 : HC.FITN) : S.phase === 1 ? 'Drag people here' : HC.headRuns(S) ? HC.ordui.boss(S) + ' is sending people' : HC.fitWho(f.k) + ' wanted');
-      h += '<div class="card fitc' + (on ? '' : ' none') + (tgt && tgt.type === 'fit' && tgt.id === f.k ? ' target' : '') + '" style="left:' + sx(s.B.x + s.B.w / 2) + 'px;top:' + (small ? sy(s.c[1] - Math.min(130, s.B.h * 0.6)) : sy(Math.max(s.B.y, s.c[1] - 260)) - 46) + 'px">' + (small ? '' : '<b>' + HC.node(f.k).name + '</b>') + '<div class="pb"><i style="width:' + pct(open) + '%"></i></div><span class="st">' + (S.phase === 2 ? ih(tIc(f.k), 'xs') : small ? ih('hammer', 'xs') : '') + line + '</span></div>';
+      h += '<div data-t="fit|' + f.k + '" class="card fitc' + (on ? '' : ' none') + (tgt && tgt.type === 'fit' && tgt.id === f.k ? ' target' : '') + '" style="left:' + sx(s.B.x + s.B.w / 2) + 'px;top:' + (small ? sy(s.c[1] - Math.min(130, s.B.h * 0.6)) : sy(Math.max(s.B.y, s.c[1] - 260)) - 46) + 'px">' + (small ? '' : '<b>' + HC.node(f.k).name + '</b>') + '<div class="pb"><i style="width:' + pct(open) + '%"></i></div><span class="st">' + (S.phase === 2 ? ih(tIc(f.k), 'xs') : small ? ih('hammer', 'xs') : '') + line + '</span></div>';
     });
     drop(live); return h;
   };
@@ -10004,7 +10030,7 @@ var full = !P.aim && HC.gShort(S);
       if (q.s === 'sales') { if (!A[id]) { var from = S.t - q.t0 <= 1 && ui.live && !X.calm && doorW(), a = X.visitor(id, q.ch, from || s.w, ''); if (from) { a.t = s.w; X.go(a, s.w); if (HC.snd) HC.snd.play('bell'); } } }
       else if (!it[q.id]) { var e = it[q.id] = document.createElement('div'); e.className = 'dpap' + (S.t - q.t0 <= 1 ? ' in' : ''); e.innerHTML = '<i></i><img alt="" src="' + ART.img['h_' + IC[q.k] + '.png'] + '">'; e.style.left = s.p[0] + 'px'; e.style.top = s.p[1] + 'px'; e.style.zIndex = X.zOf(X.depthOf(s.w)); X.stage().appendChild(e); }
       var T = tgt && tgt.type === 'door' && tgt.id === q.id, W = HC.WAY[q.want], left = (q.expT - S.t) / Math.max(1, q.expT - q.t0), who = dr && dr.cid && HC.who(S, dr.cid), fit = who && who.c && HC.doorFit(S, q, { k: who.k, c: who.c }), yy = q.s === 'sales' ? s.p[1] - 176 * sc : s.p[1] - 122;
-      h += '<div class="card dor ' + q.s + (got ? ' got' : left < 0.3 ? ' risk' : '') + (T ? ' target' : '') + (who ? fit ? ' fit' : ' unfit' : '') + '" style="left:' + sx(s.p[0]) + 'px;top:' + (sy(yy) - (small ? 22 : 0)) + 'px"><div class="dw">' + ih(W.ic, 'sm', W.w) + (small ? '' : '<b>' + D.prize(q) + '</b>') + '</div><div class="pb"><i style="width:' + pct(got ? q.done : left) + '%"></i></div></div>';
+      h += '<div data-t="door|' + q.id + '" class="card dor ' + q.s + (got ? ' got' : left < 0.3 ? ' risk' : '') + (T ? ' target' : '') + (who ? fit ? ' fit' : ' unfit' : '') + '" style="left:' + sx(s.p[0]) + 'px;top:' + (sy(yy) - (small ? 22 : 0)) + 'px"><div class="dw">' + ih(W.ic, 'sm', W.w) + (small ? '' : '<b>' + D.prize(q) + '</b>') + '</div><div class="pb"><i style="width:' + pct(got ? q.done : left) + '%"></i></div></div>';
       if (got && ui.running && !X.calm) h += '<div class="dsay" style="left:' + sx((s.p[0] + s.q[0]) / 2) + 'px;top:' + sy(Math.min(s.p[1], s.q[1]) - 150 * sc) + 'px">' + ih(q.s === 'sales' ? 'chat' : 'phone', 'xs') + '</div>';
     });
     Object.keys(it).forEach(function (k) { if (!live['dv' + k]) { it[k].remove(); delete it[k]; } });
