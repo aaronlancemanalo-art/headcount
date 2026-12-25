@@ -1019,6 +1019,7 @@ button.msw{flex:none;width:52px;height:30px;min-height:0;padding:0;margin:0;bord
 .pfx{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pfx span{display:inline-flex;align-items:center;gap:6px;font-size:13.500px;font-weight:600;line-height:1.2;border-radius:9px;padding:4px 9px 4px 6px}.pfx .pxy{background:#d8f8e5;color:#0f7d43}.pfx .pxn{background:#ffe1e1;color:#a92b36}.pfx .hic{width:20px;height:20px;flex:none}
 .gl .ch{vertical-align:middle;margin:0 0 0 4px}
 .paim .pick b{display:flex;align-items:center;gap:7px}.paim .pick small{display:block;margin-top:4px;line-height:1.3}.ptm{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ptm>button{margin:0}.pshl{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.pshl>div{background:#f1f4ff;border-radius:13px;padding:8px;text-align:center}.pshl .gpic{width:58px;height:58px;object-fit:contain}.pshl b{display:block;font:700 14.500px/1.15 var(--disp)}.pshl .pb{margin:5px 0 3px}.pshl small{font-size:13px;color:var(--dim)}.gest .pb{flex:1;min-width:60px}.gest .gpic.sm{width:34px;height:34px;object-fit:contain}
+.pfx span{background:#e6eaf8;color:var(--ink)}.pfx .pxa{background:#fff0c9;color:#7a4b00}#sheet .treebar p{margin:2px 0 0;font-size:14px;line-height:1.3;color:#d9def8!important}.treebar .g>b{font:700 17px/1.1 var(--disp)}.treebar .pfx{margin-top:6px}.treebar .pfx span:not([class^=px]){background:#3d4482;color:#fff}.h460{#sheet .treebar p{font-size:13px}.treebar .pfx{margin-top:4px;gap:5px}.pfx span{font-size:12.500px;padding:2px 7px 2px 4px}}
 
 </style>
 </head>
@@ -8560,7 +8561,7 @@ var full = !P.aim && HC.gShort(S);
   var HC = window.HC, u = HC.u, ui = HC.ui, esc = ui.esc, money = u.money, first = u.first;
   var $ = function (s) { return document.querySelector(s); };
   var P = HC.panels = {};
-  var KEY = 'headcount.save.v1', VERSION = 'v0.58.2';
+  var KEY = 'headcount.save.v1', VERSION = 'v0.58.3';
   var handlers = {}, onClose = null;
 
   function open(html, h, wide, lock) {
@@ -8727,13 +8728,21 @@ var full = !P.aim && HC.gShort(S);
   P.next = function () { var t = P.nextTip(); if (!t || t.go === 'floor') return P.advice(); goTip(t); };
 
   // before you spend: what's left on Friday
-  function friWord(S, cost) { var a = I.after(S, cost); if (!a) return ''; var m = short(Math.round(a.v / 100) * 100); return a.d > 0 ? '' : a.d < 0 ? '<span class="neg">Friday would leave you about ' + m + '. That\'s past the overdraft.</span>' : '<span class="amb">Friday leaves you about ' + m + '. That\'s into the overdraft.</span>'; }
+  // what Friday looks like after paying this: one tag, and nothing at all when it is fine
+  function friTag(S, cost) { var a = I.after(S, cost); if (!a || a.d > 0) return ''; return '<span class="' + (a.d < 0 ? 'pxn' : 'pxa') + '" title="' + (a.d < 0 ? 'Past the overdraft' : 'Into the overdraft') + '">' + ui.ih('week', 'xs') + short(Math.round(a.v / 100) * 100) + ' on Friday</span>'; }
+  function friWord(S, cost) { var t = friTag(S, cost); return t ? '<div class="pfx">' + t + '</div>' : ''; }
   P.friWord = friWord;
   // what it takes to put one in, before you buy
-  function fitWord(S, k) { var n = HC.fitNeed(S, k); return ui.ih('hammer', 'xs', 'Work to put it in') + n + 'h' + (S.phase === 2 && HC.fitWho(k) ? ', ' + HC.fitWho(k).toLowerCase() + (typeof HC.fitTrade(k) === 'number' ? '' : ' people') : '') + ' to put in'; }
+  // the few facts that decide it, one tag each: what it costs a week, the work, and what Friday looks like. The whole sentence is in the tooltip
+  function upFacts(S, k, why, now) {
+    var U = HC.node(k), cost = HC.upCost(S, k), h = ''; function f(ic, t, c, tip) { h += '<span class="' + (c || '') + '"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + ui.ih(ic, 'xs') + t + '</span>'; }
+    if (U.wk) f('note', money(U.wk) + ' a week', '', 'Paid every Friday'); if (!why) { var who = S.phase === 2 && HC.fitWho(k) ? HC.fitWho(k).toLowerCase() : ''; f('hammer', HC.fitNeed(S, k) + 'h to fit' + (who ? ', ' + who : ''), '', 'Work to put it in'); }
+    if (why) f('warn', why.replace(/\.$/, ''), 'pxa'); else { var lk = HC.lack(S, cost); if (lk) f('cash', lk, 'pxn'); if (U.alt) f('warn', 'No ' + HC.node(U.alt).name.toLowerCase() + ' after this', 'pxa'); if (now && now.d <= 0) f('warn', esc(now.t.replace(/\.$/, '')), 'pxa'); }
+    if (!why && S.co.cash >= cost) h += friTag(S, cost); return '<div class="pfx">' + h + '</div>';
+  }
   P.buy = function (id) {
     var S = ui.S, U = HC.node(id), own = HC.owns(S, id), why = own ? '' : HC.nodeBlock(S, id), cost = own ? 0 : HC.upCost(S, id), now = own || why ? null : HC.upNow(S, id); if (HC.fitOf(S, id)) return P.fit(id);
-    open('<h2>' + U.name + '</h2><p>' + ui.ix(U.blurb) + (own ? '' : ' <b>' + money(cost) + '</b>' + (U.wk ? ' + ' + money(U.wk) + '/wk' : '') + (why ? ' <span class="amb">' + why + '</span>' : '')) + (now ? '<br><span class="' + (now.d > 0 ? 'pos' : 'amb') + '">' + esc(now.t) + '</span>' : '') + (own ? '' : '<br><span class="dim">' + fitWord(S, id) + '</span>' + (!why && S.co.cash >= cost ? '<br>' + friWord(S, cost) : '')) + '</p><div class="btns">' + (own ? '' : '<button class="pri" data-do="yes"' + HC.dis(why ? 'See above' : HC.lack(S, cost)) + '>Buy</button>') + closeBtn(own ? 'Close' : 'Not now') + '</div>', { yes: function () { act('buy', { id: id }); close(); } });
+    open('<h2>' + U.name + '</h2><p>' + U.blurb + '</p>' + (own ? '' : upFacts(S, id, why, now)) + '<div class="btns">' + (own ? '' : '<button class="pri" data-do="yes"' + HC.dis(why ? 'See above' : HC.lack(S, cost)) + '>' + money(cost) + '</button>') + closeBtn(own ? 'Close' : 'Not now') + '</div>', { yes: function () { act('buy', { id: id }); close(); } });
   };
   function lateWord(n) { return n > 0 ? '<span class="neg">heading ' + n + (n === 1 ? ' week' : ' weeks') + ' late</span>' : '<span class="pos">on time</span>'; }
   // who is in the bay, what stage it is at, and what it needs next
@@ -8793,7 +8802,7 @@ var full = !P.aim && HC.gShort(S);
     var k = treeSel, bar = '<div class="g dim">Tap an upgrade to see what it does.</div>';
     if (k) {
       var now, U = HC.node(k), own = HC.owns(S, k), why = own ? '' : HC.nodeBlock(S, k), txt = S.phase === 2 && HC.LATER[k] ? HC.LATER[k] : U.blurb;
-      bar = '<div class="g"><b>' + U.name + '</b><br>' + ui.ix(txt) + (U.wk ? ' <span class="amb">' + money(U.wk) + ' a week.</span>' : '') + (own ? '' : (!why && (now = HC.upNow(S, k)) ? ' <span class="' + (now.d > 0 ? 'pos' : 'amb') + '">' + esc(now.t) + '</span>' : '') + (why ? ' <span class="amb">' + why + '</span>' : U.alt ? ' <span class="amb">Rules out the ' + HC.node(U.alt).name.toLowerCase() + '.</span>' : '')) + (own || why || HC.fitOf(S, k) ? '' : ' <span class="dim">' + fitWord(S, k) + '</span> ' + (S.co.cash >= HC.upCost(S, k) ? friWord(S, HC.upCost(S, k)) : '')) + '</div>' + (own ? '<b class="pos">Owned</b>' : HC.fitOf(S, k) ? '<button class="pri" data-do="fit" data-id="' + k + '">Put it in</button>' : '<button ' + (!why && S.co.cash >= HC.upCost(S, k) ? 'class="pri" ' : 'disabled ') + 'data-do="buy" data-id="' + k + '">' + money(HC.upCost(S, k)) + '</button>');
+      now = own || why ? null : HC.upNow(S, k); bar = '<div class="g"><b>' + U.name + '</b><p>' + txt + '</p>' + (own || HC.fitOf(S, k) ? '' : upFacts(S, k, why, now)) + '</div>' + (own ? '<b class="pos">Owned</b>' : HC.fitOf(S, k) ? '<button class="pri" data-do="fit" data-id="' + k + '">Put it in</button>' : '<button ' + (!why && S.co.cash >= HC.upCost(S, k) ? 'class="pri" ' : 'disabled ') + 'data-do="buy" data-id="' + k + '">' + money(HC.upCost(S, k)) + '</button>');
     }
     open(h + '<div class="treebar' + (k ? '' : ' slim') + '">' + bar + (T3 ? '<button data-do="pol">Policies</button>' : '') + closeBtn() + '</div>', { pol: function () { P.policies(); }, tb: function (d) { P.shopTab(d.k); }, pick: function (d) { treeSel = d.id; again(); }, fit: function (d) { P.fit(d.id); }, buy: function (d) { act('buy', { id: d.id }, function (r) { if (r.ok) close(); else again(); }); } }, true);
     $('#sheet').scrollTop = old;
@@ -9012,7 +9021,7 @@ var full = !P.aim && HC.gShort(S);
     var S = ui.S, m = S.mk || {}, n = m.next, M = m.k ? HC.MKTS[m.k] : n ? HC.MKTS[n.k] : null, h;
     var yr = HC.wordui.year(S); if (!M) return open(hd(hi('eye'), 'The market', 'Week ' + (HC.yearWeek(S) + 1) + ' of the year') + yr + '<div class="btns">' + closeBtn() + '</div>');
     if (m.k) h = hd(hi('eye'), M.name, m.w + (m.w === 1 ? ' week left' : ' weeks left')) + '<p>' + ui.ix(M.d) + '</p>' + (m.prep ? '<div class="note g">&#10003; ' + ui.ix(M.pd) + '</div>' : '');
-    else { var c = HC.prepCost(S); h = hd(hi('eye'), M.rum, n.in + 'w · 80% sure') + '<table class="t"><tr><td>If true</td><td class="n ' + '">' + ui.ix(M.d) + '</td></tr><tr><td>Prepared</td><td class="n">' + ui.ix(M.pd) + '</td></tr></table>' + (n.prep ? '<div class="note g">' + M.prep + ': done.</div>' : ''); if (!n.prep) h += (S.co.cash >= c ? '<p>' + friWord(S, c) + '</p>' : '') + '<div class="btns"><button class="pri" data-do="p">' + M.prep + ' · ' + money(c) + '</button>' + closeBtn('Wait') + '</div>'; }
+    else { var c = HC.prepCost(S); h = hd(hi('eye'), M.rum, n.in + 'w · 80% sure') + '<table class="t"><tr><td>If true</td><td class="n ' + '">' + ui.ix(M.d) + '</td></tr><tr><td>Prepared</td><td class="n">' + ui.ix(M.pd) + '</td></tr></table>' + (n.prep ? '<div class="note g">' + M.prep + ': done.</div>' : ''); if (!n.prep) h += (S.co.cash >= c ? friWord(S, c) : '') + '<div class="btns"><button class="pri" data-do="p">' + M.prep + ' · ' + money(c) + '</button>' + closeBtn('Wait') + '</div>'; }
     open(h + yr + (m.k || n.prep ? '<div class="btns">' + closeBtn() + '</div>' : ''), { p: function () { act('prep', {}, function () { P.market(); }); } });
   };
   // Brightwell: how big, where, and how much of it is yours
@@ -9121,7 +9130,7 @@ var full = !P.aim && HC.gShort(S);
     var S = ui.S, G = S.p3, R = HC.REG[r], h; if (HC.siteAt(S, r)) return P.site(HC.siteAt(S, r).id);
     if (!G.seen[r]) return open(hd(hi('q'), R.name, HC.bwAt(S, r) > 0 ? 'Brightwell ' + Math.round(HC.bwAt(S, r) * 100) + '%' : '') + '<p class="story">' + R.line + '</p>' + '<div class="btns"><button class="pri" data-do="s">' + xi('car') + 'Scout · ' + HC.dist(S, R) + 'd</button>' + (HC.bwAt(S, r) > 0 ? '<button data-do="st">' + xi('van') + 'Hit them</button>' : '') + closeBtn() + '</div>', { st: function () { P.strike(r); }, s: function () { plan('scout', { r: r }); } });
     function rel(v) { v = Math.round((v - 1) * 100); return v ? (v > 0 ? '+' : '') + v + '%' : 'normal'; }
-    h = hd(hi('box'), R.name, HC.dist(S, R) + 'd · wants ' + needW(R)) + '<p class="story">' + R.line + '</p><table class="t"><tr><td>Demand</td><td class="n">' + (R.size > 3000 ? 'Huge' : R.size > 2000 ? 'Large' : R.size > 1400 ? 'Medium' : 'Small') + (R.grow ? ', growing' : '') + '</td></tr><tr><td>Prices</td><td class="n">' + rel(R.price) + '</td></tr><tr><td>Wages</td><td class="n">' + rel(R.wage) + '</td></tr><tr><td>Rent</td><td class="n">' + rel(R.rent) + '</td></tr><tr><td>Brightwell</td><td class="n ' + (HC.bwAt(S, r) ? 'neg' : 'pos') + '">' + (HC.bwAt(S, r) > 0.4 ? 'Dominates' : HC.bwAt(S, r) ? 'Strong' : 'Not here') + '</td></tr><tr class="tot"><td>To open</td><td class="n">' + money(HC.setup3(S, r)) + '</td></tr></table>' + (S.co.cash >= HC.setup3(S, r) ? '<p>' + friWord(S, HC.setup3(S, r)) + '</p>' : '') + '<h4>' + ui.ih('key', 'sm') + 'Who runs it?</h4>';
+    h = hd(hi('box'), R.name, HC.dist(S, R) + 'd · wants ' + needW(R)) + '<p class="story">' + R.line + '</p><table class="t"><tr><td>Demand</td><td class="n">' + (R.size > 3000 ? 'Huge' : R.size > 2000 ? 'Large' : R.size > 1400 ? 'Medium' : 'Small') + (R.grow ? ', growing' : '') + '</td></tr><tr><td>Prices</td><td class="n">' + rel(R.price) + '</td></tr><tr><td>Wages</td><td class="n">' + rel(R.wage) + '</td></tr><tr><td>Rent</td><td class="n">' + rel(R.rent) + '</td></tr><tr><td>Brightwell</td><td class="n ' + (HC.bwAt(S, r) ? 'neg' : 'pos') + '">' + (HC.bwAt(S, r) > 0.4 ? 'Dominates' : HC.bwAt(S, r) ? 'Strong' : 'Not here') + '</td></tr><tr class="tot"><td>To open</td><td class="n">' + money(HC.setup3(S, r)) + '</td></tr></table>' + (S.co.cash >= HC.setup3(S, r) ? friWord(S, HC.setup3(S, r)) : '') + '<h4>' + ui.ih('key', 'sm') + 'Who runs it?</h4>';
     var c = []; G.sites.forEach(function (s) { s.deps.forEach(function (d) { c.push({ s: s, d: d }); }); }); c.sort(function (a, b) { return b.d.ready - a.d.ready; });
     var poor = S.co.cash < HC.setup3(S, r);
     c.forEach(function (x) { var p = u.person(S, x.d.id), fit = R.need === 'craft' ? p.craft >= p.people : p.people >= p.craft; h += depRow(S, x.s, x.d, x.d.ready >= 50 ? '<button ' + (x.d.ready >= 100 ? 'class="pri" ' : '') + 'data-do="o" data-who="' + p.id + '"' + HC.dis(poor ? HC.lack(S, HC.setup3(S, r)) : '') + '>Send' + (fit ? ' · good fit' : '') + '</button>' : '<span class="dim">too green</span>'); });
